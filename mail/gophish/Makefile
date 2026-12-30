@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=gophish
 PKG_VERSION:=0.12.1
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/gophish/gophish/tar.gz/v$(PKG_VERSION)?
@@ -26,7 +26,7 @@ define Package/gophish
   CATEGORY:=Mail
   TITLE:=Gophish phishing framework
   URL:=https://getgophish.com/
-  DEPENDS:=$(GO_ARCH_DEPENDS)
+  DEPENDS:=$(GO_ARCH_DEPENDS) @!(mips||mipsel||mips64||mips64el)
   USERID:=gophish:gophish
 endef
 
@@ -44,8 +44,8 @@ define Package/gophish/install
 	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/gophish $(1)/usr/sbin/
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./files/gophish.init $(1)/etc/init.d/gophish
-	$(INSTALL_DIR) $(1)/usr/libexec/gophish
-	$(CP) $(PKG_BUILD_DIR)/db/* $(1)/usr/libexec/gophish/
+	$(INSTALL_DIR) $(1)/usr/libexec/gophish $(1)/usr/share/gophish
+	$(CP) $(PKG_BUILD_DIR)/db/* $(1)/usr/share/gophish/
 	$(INSTALL_DIR) $(1)/www/gophish
 	$(CP) $(PKG_BUILD_DIR)/static $(1)/www/gophish/
 	$(CP) $(PKG_BUILD_DIR)/templates $(1)/www/gophish/
