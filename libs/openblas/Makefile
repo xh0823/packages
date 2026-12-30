@@ -6,7 +6,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=OpenBLAS
 PKG_VERSION:=0.3.34
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE:=OpenBLAS-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://github.com/OpenMathLib/OpenBLAS/releases/download/v$(PKG_VERSION)/
@@ -15,6 +15,7 @@ PKG_LICENSE:=BSD-3-Clause
 PKG_CPE_ID:=cpe:/a:openblas_project:openblas
 PKG_MAINTAINER:=Alexandru Ardelean <ardeleanalex@gmail.com>
 
+PKG_BUILD_FLAGS:=no-mips16
 PKG_BUILD_PARALLEL:=1
 PKG_INSTALL:=1
 
@@ -98,10 +99,17 @@ MAKE_FLAGS += \
 	BINARY=$(OPENBLAS_BINARY) \
 	MAKE_NB_JOBS=-1 \
 	NUM_THREADS=2 \
+	USE_OPENMP=0 \
 	PREFIX=/usr \
 	COMMON_OPT="" \
 	ONLY_CBLAS=1 \
 	TARGET=$(call qstrip,$(OPENBLAS_TARGET))
+
+# The 24K, 74K and 1004K cores have no MSA, which OpenBLAS enables
+# whenever the compiler supports it.
+ifeq ($(OPENBLAS_TARGET),MIPS24K)
+MAKE_FLAGS += NO_MSA=1 MSA_FLAGS=""
+endif
 
 ifneq ($(CONFIG_INSTALL_GFORTRAN),y)
 MAKE_FLAGS += NOFORTRAN=1
