@@ -1,19 +1,16 @@
-#
 # Copyright (C) 2017 Yousong Zhou <yszhou4tech@gmail.com>
 #
-# This is free software, licensed under the GNU General Public License v2.
-# See /LICENSE for more information.
-#
+# SPDX-License-Identifier: GPL-2.0-only
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=udns
 PKG_VERSION:=0.7
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_HASH:=69df35dc42b6d11710ce1abdf4a0e1613feba8fca009f9c9a93d1716926ccac3
 PKG_SOURCE_URL:=https://www.corpit.ru/mjt/udns
-PKG_LICENSE:=LGPL-2.1
+PKG_LICENSE:=LGPL-2.1-only
 PKG_MAINTAINER:=Yousong Zhou <yszhou4tech@gmail.com>
 
 PKG_FIXUP:=autoreconf

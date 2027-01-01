@@ -1,14 +1,13 @@
-#
 # Copyright (c) 2018-2024 Tony Ambardar
-# This is free software, licensed under the GNU General Public License v2.
 #
+# SPDX-License-Identifier: GPL-2.0-only
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=speedtest-netperf
 PKG_VERSION:=1.1.0
-PKG_RELEASE:=1
-PKG_LICENSE:=GPL-2.0
+PKG_RELEASE:=2
+PKG_LICENSE:=GPL-2.0-only
 PKG_MAINTAINER:=Tony Ambardar <itugrok@yahoo.com>
 
 include $(INCLUDE_DIR)/package.mk

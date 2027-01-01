@@ -1,14 +1,11 @@
-#
 # Copyright (C) 2021 TDT AG <development@tdt.de>
 #
-# This is free software, licensed under the GNU General Public License v2.
-# See https://www.gnu.org/licenses/gpl-2.0.txt for more information.
-#
+# SPDX-License-Identifier: GPL-2.0-only
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libatasmart
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://git.0pointer.net/libatasmart.git
@@ -17,7 +14,7 @@ PKG_SOURCE_VERSION:=de6258940960443038b4c1651dfda3620075e870
 PKG_MIRROR_HASH:=666884b9fe8b6648a596be42d55c41b29a4095e2d70ced5aba67b06241c728e1
 
 PKG_MAINTAINER:=Florian Eckert <fe@dev.tdt.de>
-PKG_LICENSE:=LGPL-2.1
+PKG_LICENSE:=LGPL-2.1-only
 PKG_LICENSE_FILES:=LGPL
 
 PKG_REMOVE_FILES:=autogen.sh

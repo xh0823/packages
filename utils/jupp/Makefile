@@ -1,14 +1,13 @@
 # Copyright (c) 2018 Thorsten Glaser <tg@mirbsd.org>
 #
-# This is free software, licensed under the GNU General Public License v2.
-# See /LICENSE for more information.
+# SPDX-License-Identifier: GPL-2.0-only
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=jupp
 PKG_VERSION:=3.1.40
-PKG_RELEASE:=2
-PKG_LICENSE:=GPL-1.0
+PKG_RELEASE:=3
+PKG_LICENSE:=GPL-1.0-only
 PKG_LICENSE_FILES:=COPYING
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)
 PKG_BUILD_PARALLEL:=1
